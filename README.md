@@ -1,5 +1,7 @@
 # ATM didattico — pagina, PostgreSQL e TIBCO BW 6
 
+> **In sintesi** — Progetto d'esame ITS (2026): simulazione di prelievo ATM con prenotazione transazionale in **PostgreSQL** (funzioni SQL, stati `PRENOTATA`/`ESEGUITA`/`RIFIUTATA`, richieste idempotenti con UUID), servizio **Node.js/Express** che produce l'XML della richiesta e processo **TIBCO BusinessWorks 6** che conclude l'operazione nel database via JDBC. Sotto, la guida completa di preparazione, prova e verifica.
+
 Questa è una demo per l'esame: una pagina HTML/CSS/JavaScript invia la richiesta a un servizio Node/Express. Il servizio usa PostgreSQL per verificare cliente, PIN e disponibilità, prenota l'importo e scrive un XML in [input/](input). TIBCO BW 6 legge il file, conclude il prelievo nel database e lo sposta in [processed/](processed) o [error/](error). Il popup della pagina conferma **solo che il file è stato salvato**, non che TIBCO abbia già terminato.
 
 ## Preparazione
